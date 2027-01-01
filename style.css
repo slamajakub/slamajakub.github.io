@@ -11,21 +11,27 @@ h3 { font-size: 17px; margin: 0 0 4px; }
 p { margin: 0 0 14px; }
 li { margin-bottom: 8px; }
 .muted { color: var(--muted); }
-header.wrap, footer.wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; padding-top: 22px; padding-bottom: 22px; font-size: 15px; }
+header.wrap, footer.wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; padding-top: 22px; padding-bottom: 22px; font-size: 15px; }
 header a, footer a { text-decoration: none; }
-header a:first-child { font-weight: 650; color: var(--text); margin-right: auto; }
+header a:first-child { display: flex; gap: 9px; align-items: center; font-weight: 650; color: var(--text); margin-right: auto; }
 a:hover { text-decoration: underline; }
 .hero { padding-top: 36px; padding-bottom: 8px; }
 .hero img { display: block; width: 88px; height: 88px; margin-bottom: 20px; }
 .hero p { font-size: 20px; max-width: 620px; margin-top: 12px; }
 .hero .note { display: inline-block; font-size: 16px; margin-top: 6px; padding: 10px 16px; border: 1px solid var(--accent); border-radius: 12px; background: var(--card); }
+.hero.split { display: grid; grid-template-columns: 1fr 400px; gap: 32px; align-items: center; }
+.hero.split img { width: 100%; height: auto; margin: 0; }
+@media (max-width: 760px) { .hero.split { grid-template-columns: 1fr; gap: 20px; } .hero.split img { order: -1; max-width: 320px; } }
 .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; }
 .shots img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line); }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+.cards.apps { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.cards.apps h3 { white-space: nowrap; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
 .card p { margin: 0; color: var(--muted); font-size: 16px; }
 a.card { display: flex; gap: 16px; align-items: center; color: inherit; text-decoration: none; }
 a.card:hover { border-color: var(--accent); text-decoration: none; }
 a.card img { width: 60px; height: 60px; }
+.soon { display: inline-block; margin-left: 4px; padding: 1px 9px; border-radius: 99px; border: 1px solid var(--accent); color: var(--accent); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
 footer.wrap { margin-top: 56px; border-top: 1px solid var(--line); color: var(--muted); }
 @media (max-width: 640px) { .shots { display: flex; overflow-x: auto; margin-left: -20px; margin-right: -20px; padding: 0 20px 10px; scroll-snap-type: x proximity; } .shots picture { flex: 0 0 66%; scroll-snap-align: center; } }
